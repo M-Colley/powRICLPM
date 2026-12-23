@@ -229,3 +229,25 @@ test_that("power analysis for the STARTS model using Mplus works", {
   )
 
 })
+
+test_that("powRICLPM example uses at most two parallel workers", {
+  old_plan <- future::plan()
+  old_opts <- options(
+    parallelly.availableCores.methods = "fallback",
+    parallelly.availableCores.fallback = 1L,
+    parallelly.maxWorkers.localhost = c(2, 2)
+  )
+  on.exit({
+    future::plan(old_plan)
+    options(old_opts)
+  }, add = TRUE)
+
+  rd_path <- testthat::test_path("..", "..", "man", "powRICLPM.Rd")
+  rd <- if (file.exists(rd_path)) rd_path else tools::Rd_db("powRICLPM")[["powRICLPM.Rd"]]
+  ex_file <- tempfile(fileext = ".R")
+  on.exit(unlink(ex_file), add = TRUE)
+  tools::Rd2ex(rd, out = ex_file, commentDontrun = TRUE, commentDonttest = FALSE)
+
+  ex_env <- new.env(parent = globalenv())
+  expect_no_error(source(ex_file, local = ex_env))
+})

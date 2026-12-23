@@ -87,7 +87,7 @@
 #' # (optional) Set up parallel computing (i.e., multicore, speeding up the analysis)
 #' library(future)
 #' library(progressr)
-#' future::plan(multisession, workers = 6)
+#' future::plan(multisession, workers = 2)
 #'
 #' \dontrun{
 #' # Run analysis (`reps` is small, because this is an example)
